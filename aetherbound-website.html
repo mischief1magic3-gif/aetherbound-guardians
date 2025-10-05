@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aetherbound Guardians</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:wght@400;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Crimson Text', serif;
+            background: #0a0e27;
+            color: #e0e6ff;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+        
+        /* Animated starry background */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+        
+        .shooting-star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 6px 3px rgba(255, 255, 255, 0.9);
+            animation: shoot 1.5s linear;
+        }
+        
+        @keyframes shoot {
+            0% {
+                transform: translateX(0) translateY(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(400px) translateY(400px);
+                opacity: 0;
+            }
+        }
+        
+        /* Swirling galaxies */
+        .galaxy {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            opacity: 0.15;
+            pointer-events: none;
+            animation: rotate 60s linear infinite;
+        }
+        
+        .galaxy1 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(ellipse at center, 
+                rgba(0, 255, 255, 0.4) 0%, 
+                rgba(138, 43, 226, 0.3) 30%, 
+                transparent 70%);
+            top: 20%;
+            left: 15%;
+        }
+        
+        .galaxy2 {
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(ellipse at center, 
+                rgba(255, 0, 255, 0.4) 0%, 
+                rgba(0, 212, 255, 0.3) 30%, 
+                transparent 70%);
+            top: 60%;
+            right: 20%;
+            animation-duration: 80s;
+            animation-direction: reverse;
+        }
+        
+        .galaxy3 {
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(ellipse at center, 
+                rgba(255, 255, 0, 0.3) 0%, 
+                rgba(255, 0, 255, 0.3) 30%, 
+                transparent 70%);
+            bottom: 15%;
+            left: 25%;
+            animation-duration: 70s;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Starchild silhouette */
+        .starchild {
+            position: fixed;
+            bottom: -50px;
+            right: 10%;
+            width: 400px;
+            height: 600px;
+            z-index: 0;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+        
+        @media (max-width: 1200px) {
+            .starchild {
+                right: 5%;
+                width: 300px;
+                height: 450px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .starchild {
+                display: none;
+            }
+        }
+        
+        .nebula {
+            position: fixed;
+            width: 800px;
+            height: 800px;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .nebula1 {
+            background: radial-gradient(circle, #ff00ff, transparent);
+            top: -200px;
+            right: -200px;
+            animation: float 20s infinite alternate;
+        }
+        
+        .nebula2 {
+            background: radial-gradient(circle, #00ffff, transparent);
+            bottom: -200px;
+            left: -200px;
+            animation: float 25s infinite alternate-reverse;
+        }
+        
+        .nebula3 {
+            background: radial-gradient(circle, #ff6b00, transparent);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: float 30s infinite alternate;
+        }
+        
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+        
+        /* Main container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Header */
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(180deg, rgba(138, 43, 226, 0.1) 0%, transparent 100%);
+            border-bottom: 2px solid rgba(138, 43, 226, 0.3);
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 4em;
+            background: linear-gradient(135deg, #00ffff, #ff00ff, #ffff00, #00ff00, #00ffff);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            text-shadow: 0 0 30px rgba(138, 43, 226, 0.5);
+            letter-spacing: 3px;
+            animation: rainbowShift 8s ease infinite;
+        }
+        
+        @keyframes rainbowShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .tagline {
+            font-size: 1.3em;
+            color: #a0b0ff;
+            font-style: italic;
+            margin-top: 10px;
+        }
+        
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 40px 0;
+            padding: 20px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .nav-row {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+        
+        @media (max-width: 600px) {
+            nav {
+                flex-direction: column;
+                align-items: center;
+            }
+            .nav-row {
+                flex-direction: column;
+            }
+        }
+        
+        .nav-btn {
+            padding: 15px 30px;
+            background: rgba(138, 43, 226, 0.2);
+            border: 2px solid rgba(138, 43, 226, 0.5);
+            color: #e0e6ff;
+            font-family: 'Cinzel', serif;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 5px;
+            backdrop-filter: blur(10px);
+            white-space: nowrap;
+        }
+        
+        .nav-btn:hover {
+            background: rgba(138, 43, 226, 0.4);
+            border-color: #00d4ff;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.6);
+            transform: translateY(-2px);
+        }
+        
+        .nav-btn.active {
+            background: rgba(138, 43, 226, 0.5);
+            border-color: #00d4ff;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+        }
+        
+        /* Content sections */
+        .section {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Home section */
+        .welcome {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(10, 14, 39, 0.6);
+            border: 2px solid rgba(138, 43, 226, 0.3);
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .welcome h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: #00ffff;
+        }
+        
+        .welcome p {
+            font-size: 1.3em;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+        
+        /* Campaign sections */
+        .campaign-card {
+            background: rgba(10, 14, 39, 0.8);
+            border: 2px solid rgba(138, 43, 226, 0.4);
+            border-radius: 10px;
+            padding: 40px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .campaign-card h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5em;
+            color: #ff00ff;
+            margin-bottom: 20px;
+        }
+        
+        .campaign-card h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8em;
+            color: #00ffff;
+            margin: 30px 0 15px;
+        }
+        
+        .campaign-card p {
+            font-size: 1.2em;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .players-only {
+            background: rgba(138, 43, 226, 0.1);
+            border-left: 4px solid #8a2be2;
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 5px;
+        }
+        
+        .players-only h3 {
+            color: #ff00ff;
+            margin-top: 0;
+        }
+        
+        /* NPC Gallery */
+        .npc-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .npc-card {
+            background: rgba(10, 14, 39, 0.9);
+            border: 2px solid rgba(138, 43, 226, 0.4);
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+        
+        .npc-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.5);
+            border-color: #00d4ff;
+        }
+        
+        .npc-image {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .npc-info {
+            padding: 20px;
+        }
+        
+        .npc-info h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8em;
+            color: #00ffff;
+            margin-bottom: 10px;
+        }
+        
+        .npc-info p {
+            font-size: 1.1em;
+            line-height: 1.6;
+            color: #b0c0ff;
+        }
+        
+        .npc-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .npc-card.expanded .npc-details {
+            max-height: 500px;
+        }
+        
+        .expand-indicator {
+            text-align: center;
+            color: #8a2be2;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+        
+        /* Schedule */
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .schedule-card {
+            background: rgba(10, 14, 39, 0.8);
+            border: 2px solid rgba(138, 43, 226, 0.4);
+            border-radius: 10px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .schedule-card h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 2em;
+            color: #ff00ff;
+            margin-bottom: 15px;
+        }
+        
+        .schedule-card .day {
+            font-size: 1.5em;
+            color: #00ffff;
+            margin-bottom: 10px;
+        }
+        
+        .schedule-card .status {
+            font-size: 1.1em;
+            color: #a0ffa0;
+            margin-top: 15px;
+        }
+        
+        /* DM Controls */
+        .dm-control {
+            background: rgba(255, 100, 100, 0.1);
+            border: 2px solid rgba(255, 100, 100, 0.3);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .dm-control h4 {
+            color: #ff6666;
+            margin-bottom: 10px;
+            font-family: 'Cinzel', serif;
+        }
+        
+        .status-toggle {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .status-btn {
+            padding: 10px 20px;
+            border: 2px solid;
+            background: rgba(0, 0, 0, 0.3);
+            color: #e0e6ff;
+            cursor: pointer;
+            border-radius: 5px;
+            font-family: 'Crimson Text', serif;
+            font-size: 1em;
+            transition: all 0.3s;
+            opacity: 0.6;
+        }
+        
+        .status-btn.happening {
+            border-color: #4ade80;
+            color: #4ade80;
+        }
+        
+        .status-btn.happening.active {
+            background: rgba(74, 222, 128, 0.3);
+            box-shadow: 0 0 15px rgba(74, 222, 128, 0.4);
+            opacity: 1;
+        }
+        
+        .status-btn.cancelled {
+            border-color: #f87171;
+            color: #f87171;
+        }
+        
+        .status-btn.cancelled.active {
+            background: rgba(248, 113, 113, 0.3);
+            box-shadow: 0 0 15px rgba(248, 113, 113, 0.4);
+            opacity: 1;
+        }
+        
+        /* Player availability */
+        .player-votes {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(138, 43, 226, 0.1);
+            border-radius: 5px;
+        }
+        
+        .player-votes h4 {
+            color: #00ffff;
+            margin-bottom: 15px;
+            font-family: 'Cinzel', serif;
+        }
+        
+        .player-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 10px;
+            margin: 8px 0;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 5px;
+            border: 1px solid rgba(138, 43, 226, 0.3);
+        }
+        
+        .player-name {
+            flex: 1;
+            font-size: 1.1em;
+            color: #e0e6ff;
+        }
+        
+        .availability-btn {
+            padding: 8px 20px;
+            border: 2px solid;
+            background: rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            border-radius: 5px;
+            font-family: 'Crimson Text', serif;
+            font-size: 1em;
+            transition: all 0.3s;
+            min-width: 100px;
+            opacity: 0.6;
+        }
+        
+        .availability-btn.available {
+            border-color: #4ade80;
+            color: #4ade80;
+        }
+        
+        .availability-btn.available.active {
+            background: rgba(74, 222, 128, 0.3);
+            box-shadow: 0 0 10px rgba(74, 222, 128, 0.3);
+            opacity: 1;
+        }
+        
+        .availability-btn.unavailable {
+            border-color: #f87171;
+            color: #f87171;
+        }
+        
+        .availability-btn.unavailable.active {
+            background: rgba(248, 113, 113, 0.3);
+            box-shadow: 0 0 10px rgba(248, 113, 113, 0.3);
+            opacity: 1;
+        }
+        
+        .new-player {
+            font-style: italic;
+            color: #a0b0ff;
+        }
+        
+        /* Character management */
+        .action-btn {
+            padding: 12px 24px;
+            background: rgba(138, 43, 226, 0.3);
+            border: 2px solid rgba(138, 43, 226, 0.6);
+            color: #00ffff;
+            font-family: 'Cinzel', serif;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 5px;
+            margin-top: 15px;
+            display: inline-block;
+        }
+        
+        .action-btn:hover {
+            background: rgba(138, 43, 226, 0.5);
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: rgba(10, 14, 39, 0.95);
+            border: 2px solid rgba(138, 43, 226, 0.6);
+            border-radius: 10px;
+            padding: 40px;
+            max-width: 800px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 2em;
+            color: #ff00ff;
+            cursor: pointer;
+            border: none;
+            background: none;
+            padding: 0;
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+            text-align: center;
+        }
+        
+        .modal-close:hover {
+            color: #00ffff;
+        }
+        
+        .upload-section {
+            margin: 25px 0;
+            padding: 20px;
+            background: rgba(138, 43, 226, 0.1);
+            border-radius: 5px;
+            border: 1px solid rgba(138, 43, 226, 0.3);
+        }
+        
+        .upload-section h4 {
+            font-family: 'Cinzel', serif;
+            color: #00ffff;
+            margin-bottom: 15px;
+        }
+        
+        .upload-section label {
+            display: block;
+            margin: 15px 0 5px;
+            color: #a0b0ff;
+        }
+        
+        .upload-section input[type="text"],
+        .upload-section input[type="file"],
+        .upload-section textarea {
+            width: 100%;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(138, 43, 226, 0.5);
+            border-radius: 5px;
+            color: #e0e6ff;
+            font-family: 'Crimson Text', serif;
+            font-size: 1em;
+        }
+        
+        .upload-section textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .save-btn {
+            padding: 12px 30px;
+            background: rgba(74, 222, 128, 0.3);
+            border: 2px solid #4ade80;
+            color: #4ade80;
+            font-family: 'Cinzel', serif;
+            font-size: 1.1em;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+        
+        .save-btn:hover {
+            background: rgba(74, 222, 128, 0.5);
+            box-shadow: 0 0 15px rgba(74, 222, 128, 0.4);
+        }
+        
+        /* Character CV */
+        .character-cv {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .character-cv {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .character-portrait {
+            text-align: center;
+        }
+        
+        .character-portrait img {
+            width: 100%;
+            max-width: 300px;
+            border-radius: 10px;
+            border: 3px solid rgba(138, 43, 226, 0.6);
+            margin-bottom: 15px;
+        }
+        
+        .character-portrait .placeholder {
+            width: 100%;
+            height: 400px;
+            background: rgba(138, 43, 226, 0.2);
+            border: 2px dashed rgba(138, 43, 226, 0.5);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #a0b0ff;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+        
+        .character-details {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .detail-section {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid rgba(138, 43, 226, 0.3);
+        }
+        
+        .detail-section h4 {
+            font-family: 'Cinzel', serif;
+            color: #00ffff;
+            margin-bottom: 12px;
+            font-size: 1.3em;
+        }
+        
+        .detail-section a {
+            color: #ff00ff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .detail-section a:hover {
+            color: #00ffff;
+        }
+        
+        .backstory-content {
+            background: rgba(138, 43, 226, 0.1);
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+            line-height: 1.7;
+        }
+        
+        .character-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        
+        .edit-mode-notice {
+            background: rgba(74, 222, 128, 0.2);
+            border: 2px solid #4ade80;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #4ade80;
+        }
+        
+        .view-mode-notice {
+            background: rgba(255, 165, 0, 0.2);
+            border: 2px solid #ffa500;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #ffa500;
+        }
+        
+        .character-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .character-card-btn {
+            padding: 20px;
+            background: rgba(138, 43, 226, 0.2);
+            border: 2px solid rgba(138, 43, 226, 0.5);
+            color: #e0e6ff;
+            font-family: 'Cinzel', serif;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .character-card-btn:hover {
+            background: rgba(138, 43, 226, 0.4);
+            border-color: #00d4ff;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.6);
+            transform: translateY(-2px);
+        }
+        
+        .character-card-btn.guest {
+            border-color: rgba(255, 165, 0, 0.5);
+            font-style: italic;
+        }
+        
+        .character-card-btn.guest:hover {
+            border-color: #ffa500;
+            box-shadow: 0 0 20px rgba(255, 165, 0, 0.4);
+        }
+        
+        .auth-section {
+            background: rgba(138, 43, 226, 0.15);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border: 2px solid rgba(138, 43, 226, 0.4);
+            text-align: center;
+        }
+        
+        .auth-section input {
+            padding: 10px 15px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(138, 43, 226, 0.5);
+            border-radius: 5px;
+            color: #e0e6ff;
+            font-family: 'Crimson Text', serif;
+            font-size: 1em;
+            margin: 10px;
+            width: 250px;
+        }
+        
+        .delete-btn {
+            padding: 12px 24px;
+            background: rgba(248, 113, 113, 0.3);
+            border: 2px solid #f87171;
+            color: #f87171;
+            font-family: 'Cinzel', serif;
+            font-size: 1em;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        
+        .delete-btn:hover {
+            background: rgba(248, 113, 113, 0.5);
+            box-shadow: 0 0 15px rgba(248, 113, 113, 0.4);
+        }
+        
+        /* Lore section */
+        .lore-section {
+            background: rgba(10, 14, 39, 0.8);
+            border: 2px solid rgba(138, 43, 226, 0.4);
+            border-radius: 10px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .lore-section h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5em;
+            color: #ff00ff;
+            margin-bottom: 20px;
+        }
+        
+        .lore-section p {
+            font-size: 1.2em;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5em;
+            }
+            
+            .npc-gallery {
+                grid-template-columns: 1fr;
+            }
+            
+            .schedule-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated background -->
+    <div class="stars" id="stars"></div>
+    <div class="nebula nebula1"></div>
+    <div class="nebula nebula2"></div>
+    <div class="nebula nebula3"></div>
+    
+    <!-- Swirling galaxies -->
+    <div class="galaxy galaxy1"></div>
+    <div class="galaxy galaxy2"></div>
+    <div class="galaxy galaxy3"></div>
+    
+    <div class="container">
+        <header>
+            <h1>Aetherbound Guardians</h1>
+            <p class="tagline">Where heroes' tales aren't about who they think they are, but who they choose to become.</p>
+        </header>
+        
+        <nav>
+            <div class="nav-row">
+                <button class="nav-btn active" onclick="showSection('home')">Home</button>
+                <button class="nav-btn" onclick="showSection('schedule')">Schedule</button>
+            </div>
+            <div class="nav-row">
+                <button class="nav-btn" onclick="showSection('friday')">Friday Campaign</button>
+                <button class="nav-btn" onclick="showSection('monday')">Monday One-Shots</button>
+            </div>
+            <div class="nav-row">
+                <button class="nav-btn" onclick="showSection('world')">The World</button>
+                <button class="nav-btn" id="npcsBtn" style="display: none;" onclick="showSection('npcs')">NPCs & Entities</button>
+            </div>
+        </nav>
+        
+        <!-- HOME SECTION -->
+        <div id="home" class="section active">
+            <div class="welcome">
+                <h2>Welcome to Starright</h2>
+                <p>A world where celestial wonders dance alongside ancient terrors, where colorful magic weaves through every corner of existence. Around a year ago, a beam of swallowing darkness pierced the atmosphere and crashed down from the bewildering Astral Universe, believed to be the source of a creeping corruption known as... well, would you guess?</p>
+                <p>Ever since, the dirtiest and wrongest aspects of the mortal world began taking on real, material features... resulting in consequences incomprehensible to logic: Why did thieves start to kill? Why did happy children start to cry? Why did good priests become greedy? Why did predators start to eat each other? Why do trees wither and die despite enough water and sun?</p>
+                <p>In Starright, multiple groups of heroes (or villains) are bound by weekly trials. Though their paths may seem separate, the threads of fate intertwine in ways only the Universe (and the DM) truly knows.</p>
+                <p>Step forward, souls of courage, and rewrite the legends constellated among the stars!</p>
+                <p>Unless... you're afraid you'll fall Hollow, too...</p>
+            </div>
+        </div>
+        
+        <!-- FRIDAY CAMPAIGN SECTION -->
+        <div id="friday" class="section">
+            <div class="campaign-card">
+                <h2>Friday Campaign</h2>
+                <p>Every Friday, our heroes gather to continue their ongoing saga through the Aetherbound Realms. This is where the main story unfolds, where bonds are forged in combat and tested by betrayal, where ancient mysteries slowly reveal themselves...</p>
+                
+                <div style="background: rgba(138, 43, 226, 0.15); padding: 25px; border-radius: 10px; margin: 25px 0; border: 2px solid rgba(138, 43, 226, 0.4);">
+                    <h3 style="font-family: 'Cinzel', serif; color: #ff00ff; margin-bottom: 15px;">This Week's Session</h3>
+                    <p style="font-size: 1.1em; line-height: 1.7;"><em>Details about this week's session will be posted here by the DM...</em></p>
+                </div>
+                
+                <button class="action-btn" onclick="showModal('fridayPastSessions')">📜 View Past Sessions</button>
+                
+                <div class="players-only">
+                    <h3>Party Information</h3>
+                    <div class="character-grid">
+                        <button class="character-card-btn" onclick="showCharacterCV('friday', 'Gordin')">Gordin</button>
+                        <button class="character-card-btn" onclick="showCharacterCV('friday', 'Dorian Spade')">Dorian Spade</button>
+                        <button class="character-card-btn" onclick="showCharacterCV('friday', 'Billiam Riverbranch')">Billiam Riverbranch</button>
+                        <button class="character-card-btn" onclick="showCharacterCV('friday', 'Reed Leagallow')">Reed Leagallow</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Friday Past Sessions Modal -->
+        <div id="fridayPastSessions" class="modal">
+            <div class="modal-content">
+                <button class="modal-close" onclick="closeModal('fridayPastSessions')">×</button>
+                <h2 style="font-family: 'Cinzel', serif; color: #ff00ff; margin-bottom: 25px;">Past Sessions</h2>
+                <p style="margin-bottom: 20px;">Chronicles of the Friday campaign and the lore discovered within...</p>
+                
+                <div style="padding: 20px; background: rgba(0, 0, 0, 0.3); border-radius: 5px; margin: 15px 0;">
+                    <h4 style="font-family: 'Cinzel', serif; color: #00ffff;">Session Title</h4>
+                    <p style="margin: 10px 0; font-style: italic; color: #a0b0ff;">Date played</p>
+                    <p><em>Summary and lore notes to be added...</em></p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- MONDAY ONE-SHOTS SECTION -->
+        <div id="monday" class="section">
+            <div class="campaign-card">
+                <h2>Monday One-Shots</h2>
+                <p>Each Monday brings a new adventure—standalone tales that explore different corners of the Aetherbound Realms. These stories may seem disconnected, but veteran adventurers know that nothing in this world is ever truly separate...</p>
+                
+                <div style="background: rgba(138, 43, 226, 0.15); padding: 25px; border-radius: 10px; margin: 25px 0; border: 2px solid rgba(138, 43, 226, 0.4);">
+                    <h3 style="font-family: 'Cinzel', serif; color: #ff00ff; margin-bottom: 15px;">This Week's Adventure</h3>
+                    <p style="font-size: 1.1em; line-height: 1.7;">In a deserted mountain village of Velnoya, a group of curious new adventurers meets up at the local Fondu Muse Pub - a tavern famous for its original molten cheese cauldron serving hundreds of travellers who come around for a taste of the country. Until an unpleasant event rattles their so beloved homeland with a devastating cause.</p>
+                    <p style="font-size: 1.1em; line-height: 1.7; margin-top: 15px;">Will the adventurers be capable of uniting powers to find reasons behind this cruel event..? Maybe even figure out a way to help them?</p>
+                </div>
+                
+                <button class="action-btn" onclick="showModal('pastAdventures')">📜 View Past Adventures</button>
+                
+                <div class="players-only">
+                    <h3>Party Information</h3>
+                    <div class="character-grid">
+                        <button class="character-card-btn" onclick="showCharacterCV('monday', 'Magrat Blackwood')">Magrat Blackwood</button>
+                        <button class="character-card-btn" onclick="showCharacterCV('monday', 'Lawrence Braee')">Lawrence Braee</button>
+                        <button class="character-card-btn" onclick="showCharacterCV('monday', 'Sofro Pukaoglia')">Sofro Pukaoglia</button>
+                        <button class="character-card-btn" onclick="showCharacterCV('monday', 'Kassius Amberthorn')">Kassius Amberthorn</button>
+                        <button class="character-card-btn guest" onclick="showCharacterCV('monday', 'Fellow Adventurer')">Fellow Adventurer</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Past Adventures Modal -->
+        <div id="pastAdventures" class="modal">
+            <div class="modal-content">
+                <button class="modal-close" onclick="closeModal('pastAdventures')">×</button>
+                <h2 style="font-family: 'Cinzel', serif; color: #ff00ff; margin-bottom: 25px;">Past Adventures</h2>
+                <p style="margin-bottom: 20px;">Chronicles of completed one-shots and the lore discovered within...</p>
+                
+                <div style="padding: 20px; background: rgba(0, 0, 0, 0.3); border-radius: 5px; margin: 15px 0;">
+                    <h4 style="font-family: 'Cinzel', serif; color: #00ffff;">Adventure Title</h4>
+                    <p style="margin: 10px 0; font-style: italic; color: #a0b0ff;">Date played</p>
+                    <p><em>Summary and lore notes to be added...</em></p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Character Manager Modal -->
+        <div id="characterManager" class="modal">
+            <div class="modal-content">
+                <button class="modal-close" onclick="closeModal('characterManager')">×</button>
+                <h2 style="font-family: 'Cinzel', serif; color: #ff00ff; margin-bottom: 25px;" id="characterName">Character Name</h2>
+                
+                <div id="authNotice"></div>
+                
+                <div class="character-cv">
+                    <div class="character-portrait">
+                        <div id="characterImage" class="placeholder">No image uploaded</div>
+                        <div id="uploadControls" style="display: none;">
+                            <input type="file" accept=".png,.jpg,.jpeg" id="artUpload" onchange="previewImage(this)">
+                        </div>
+                    </div>
+                    
+                    <div class="character-details">
+                        <div class="detail-section">
+                            <h4>Character Sheet</h4>
+                            <div id="sheetDisplay">
+                                <p style="color: #a0b0ff; font-style: italic;">No character sheet uploaded</p>
+                            </div>
+                            <div id="sheetUploadControls" style="display: none;">
+                                <input type="file" accept=".pdf,.png,.jpg,.jpeg" id="sheetUpload" style="margin-top: 10px;">
+                                <input type="text" placeholder="Or paste D&D Beyond link" id="ddbLink" style="margin-top: 10px; width: 100%;">
+                            </div>
+                        </div>
+                        
+                        <div class="detail-section">
+                            <h4>Backstory (Public)</h4>
+                            <div id="backstoryPublicDisplay" class="backstory-content">
+                                <p style="color: #a0b0ff; font-style: italic;">No public backstory written</p>
+                            </div>
+                            <div id="backstoryPublicEdit" style="display: none;">
+                                <textarea id="backstoryPublicText" style="width: 100%; min-height: 120px; margin-top: 10px;"></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-section">
+                            <h4>Backstory (DM Only) 🔒</h4>
+                            <div id="backstoryDMDisplay" class="backstory-content">
+                                <p style="color: #a0b0ff; font-style: italic;">No DM backstory written</p>
+                            </div>
+                            <div id="backstoryDMEdit" style="display: none;">
+                                <textarea id="backstoryDMText" style="width: 100%; min-height: 120px; margin-top: 10px;"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="character-buttons" id="characterButtons">
+                    <button class="save-btn" id="saveCharBtn" style="display: none;" onclick="saveCharacter()">💾 Save Character</button>
+                    <button class="delete-btn" id="deleteCharBtn" style="display: none;" onclick="deleteFellowAdventurer()">🗑️ Delete Fellow Adventurer</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- NPCs & ENTITIES SECTION -->
+        <div id="npcs" class="section">
+            <div class="campaign-card">
+                <h2>NPCs & Entities</h2>
+                <p>The beings who inhabit the Aetherbound Realms—some allies, some enemies, some beyond mortal comprehension. Click any character to learn more about them.</p>
+                
+                <div class="npc-gallery">
+                    <!-- Anton -->
+                    <div class="npc-card" onclick="toggleNPC(this)">
+                        <img src="image_1.jpg" alt="Anton" class="npc-image">
+                        <div class="npc-info">
+                            <h3>Anton</h3>
+                            <p>The cheerful gambler with golden hair and a vibrant red scarf.</p>
+                            <div class="npc-details">
+                                <p><strong>Role:</strong> Friendly NPC</p>
+                                <p><strong>Known Information:</strong> Anton is known for his infectious optimism and love of card games. Often found in taverns, he seems to know more than he lets on...</p>
+                                <p><em>More details to be revealed as players interact with him...</em></p>
+                            </div>
+                            <div class="expand-indicator">▼ Click to expand</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Miraghi -->
+                    <div class="npc-card" onclick="toggleNPC(this)">
+                        <img src="image_2.jpg" alt="Miraghi" class="npc-image">
+                        <div class="npc-info">
+                            <h3>Miraghi</h3>
+                            <p>The white-haired celestial figure draped in crimson.</p>
+                            <div class="npc-details">
+                                <p><strong>Role:</strong> Celestial Being</p>
+                                <p><strong>Known Information:</strong> Miraghi appears to be connected to the celestial realms, marked by flowing white hair and distinctive red attire. Their true purpose remains shrouded in mystery...</p>
+                                <p><em>More information will be revealed through the campaign...</em></p>
+                            </div>
+                            <div class="expand-indicator">▼ Click to expand</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Hollowness Entity 1 -->
+                    <div class="npc-card" onclick="toggleNPC(this)">
+                        <img src="image_3.jpg" alt="Hollowness Manifestation" class="npc-image">
+                        <div class="npc-info">
+                            <h3>Hollowness Manifestation</h3>
+                            <p>A twisted form consumed by the spreading darkness.</p>
+                            <div class="npc-details">
+                                <p><strong>Role:</strong> Enemy/Afflicted</p>
+                                <p><strong>Known Information:</strong> This being represents one form the Hollowness can take—dark, smoky corruption with glowing magenta features. A cautionary tale of what the sickness can do...</p>
+                                <p><em>Encounter details will be added as the story progresses...</em></p>
+                            </div>
+                            <div class="expand-indicator">▼ Click to expand</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Air Elemental -->
+                    <div class="npc-card" onclick="toggleNPC(this)">
+                        <img src="image_4.jpg" alt="Air Elemental" class="npc-image">
+                        <div class="npc-info">
+                            <h3>The Air Elemental</h3>
+                            <p>Ethereal being of flowing cyan energy and wind.</p>
+                            <div class="npc-details">
+                                <p><strong>Element:</strong> Air</p>
+                                <p><strong>Gender:</strong> Male</p>
+                                <p><strong>Known Information:</strong> One of the four elemental guardians, the Air Elemental embodies freedom, movement, and the ever-changing sky. His form flows like wind itself...</p>
+                                <p><em>Details about his domain and role to be discovered...</em></p>
+                            </div>
+                            <div class="expand-indicator">▼ Click to expand</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Fire Elemental -->
+                    <div class="npc-card" onclick="toggleNPC(this)">
+                        <img src="image_5.jpg" alt="Fire Elemental" class="npc-image">
+                        <div class="npc-info">
+                            <h3>The Fire Elemental</h3>
+                            <p>Fierce warrior of flame and burning passion.</p>
+                            <div class="npc-details">
+                                <p><strong>Element:</strong> Fire</p>
+                                <p><strong>Gender:</strong> Female</p>
+                                <p><strong>Known Information:</strong> The Fire Elemental burns with intensity and determination. Her flames represent both destruction and renewal, transformation through trial...</p>
+                                <p><em>More about her temperament and powers to be revealed...</em></p>
+                            </div>
+                            <div class="expand-indicator">▼ Click to expand</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Prism -->
+                    <div class="npc-card" onclick="toggleNPC(this)">
+                        <img src="image_6.jpg" alt="Prism" class="npc-image">
+                        <div class="npc-info">
+                            <h3>Prism</h3>
+                            <p>The rainbow-haired celestial child of infinite color.</p>
+                            <div class="npc-details">
+                                <p><strong>Role:</strong> Celestial Being</p>
+                                <p><strong>Known Information:</strong> Prism embodies the joy and wonder of the celestial realms, their rainbow hair and playful demeanor hiding ancient wisdom and powerful magic...</p>
+                                <p><em>Their true nature and purpose remain to be fully understood...</em></p>
+                            </div>
+                            <div class="expand-indicator">▼ Click to expand</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Mysterious Mage -->
+                    <div class="npc-card" onclick="toggleNPC(this)">
+                        <img src="image_7.jpg" alt="Mysterious Mage" class="npc-image">
+                        <div class="npc-info">
+                            <h3>The Hooded Archmage</h3>
+                            <p>Cloaked figure wielding crackling blue arcane power.</p>
+                            <div class="npc-details">
+                                <p><strong>Role:</strong> Unknown</p>
+                                <p><strong>Known Information:</strong> This mysterious robed figure channels immense magical energy. Their identity and allegiance remain unknown, but their power is undeniable...</p>
+                                <p><em>Identity and motives to be discovered through gameplay...</em></p>
+                            </div>
+                            <div class="expand-indicator">▼ Click to expand</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Water Elemental - Placeholder -->
+                    <div class="npc-card" onclick="toggleNPC(this)">
+                        <div class="npc-info" style="padding: 100px 20px; text-align: center;">
+                            <h3>The Water Elemental</h3>
+                            <p>Flowing guardian of the depths and tides.</p>
+                            <div class="npc-details">
+                                <p><strong>Element:</strong> Water</p>
+                                <p><strong>Gender:</strong> Male</p>
+                                <p><strong>Status:</strong> Yet to be fully revealed...</p>
+                            </div>
+                            <div class="expand-indicator">▼ Click to expand</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Nature Elemental - Placeholder -->
+                    <div class="npc-card" onclick="toggleNPC(this)">
+                        <div class="npc-info" style="padding: 100px 20px; text-align: center;">
+                            <h3>The Nature Elemental</h3>
+                            <p>Living embodiment of growth and the wild.</p>
+                            <div class="npc-details">
+                                <p><strong>Element:</strong> Nature</p>
+                                <p><strong>Gender:</strong> Female</p>
+                                <p><strong>Status:</strong> Yet to be fully revealed...</p>
+                            </div>
+                            <div class="expand-indicator">▼ Click to expand</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- THE WORLD SECTION -->
+        <div id="world" class="section">
+            <div class="lore-section">
+                <h2>The World of Starright</h2>
+                <p style="text-align: center; font-size: 1.3em; margin-bottom: 40px;">Aetherbound by four elemental planes colliding in powers, Starright interweaved chaos with order to form a material plane of existence. On its surface and colliding realms above and beyond, the universe grants all creatures one could ever imagine the seed of life, flesh of dust, breath of the sky and the heat of will.</p>
+                
+                <!-- World subsections navigation -->
+                <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; margin-bottom: 40px;">
+                    <button class="nav-btn" style="padding: 10px 20px; font-size: 1em;" onclick="showWorldSection('vibrane')">Vibrane Auraia</button>
+                    <button class="nav-btn" style="padding: 10px 20px; font-size: 1em;" onclick="showWorldSection('hollowness')">The Hollowness</button>
+                    <button class="nav-btn" style="padding: 10px 20px; font-size: 1em;" onclick="showWorldSection('caldros')">City of Caldros</button>
+                    <button class="nav-btn" style="padding: 10px 20px; font-size: 1em; opacity: 0.5; cursor: not-allowed;" disabled>More to be discovered...</button>
+                </div>
+                
+                <!-- Vibrane Auraia subsection -->
+                <div id="world-vibrane" class="world-subsection" style="display: none;">
+                    <h3 style="font-family: 'Cinzel', serif; color: #00ffff; font-size: 2em; margin-bottom: 20px;">Vibrane Auraia</h3>
+                    <p><em>Details about this location to be added as it is explored...</em></p>
+                </div>
+                
+                <!-- The Hollowness subsection -->
+                <div id="world-hollowness" class="world-subsection" style="display: none;">
+                    <h3 style="font-family: 'Cinzel', serif; color: #00ffff; font-size: 2em; margin-bottom: 20px;">The Hollowness</h3>
+                    <div style="background: rgba(255, 100, 100, 0.1); border: 2px solid rgba(255, 100, 100, 0.3); padding: 20px; border-radius: 8px; text-align: center;">
+                        <p style="color: #ff6666; font-size: 1.2em;">🔒 This section is currently locked.</p>
+                        <p style="color: #a0b0ff; margin-top: 10px;"><em>The DM will reveal information about the Hollowness as it becomes known to the adventurers...</em></p>
+                    </div>
+                </div>
+                
+                <!-- City of Caldros subsection -->
+                <div id="world-caldros" class="world-subsection" style="display: none;">
+                    <h3 style="font-family: 'Cinzel', serif; color: #00ffff; font-size: 2em; margin-bottom: 20px;">City of Caldros</h3>
+                    <p><em>Details about this city to be added as it is explored...</em></p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SCHEDULE SECTION -->
+        <div id="schedule" class="section">
+            <div class="campaign-card">
+                <h2 style="text-align: center; margin-bottom: 40px;">Session Schedule</h2>
+                
+                <div class="schedule-grid">
+                    <div class="schedule-card">
+                        <h3>Friday Campaign</h3>
+                        <p class="day">⭐ Every Friday Evening</p>
+                        <p>The ongoing saga continues with regular weekly sessions exploring the depths of the Aetherbound Realms.</p>
+                        
+                        <!-- DM Control -->
+                        <div class="dm-control">
+                            <h4>🎲 DM Control</h4>
+                            <p style="font-size: 0.9em; margin-bottom: 10px;">Set session status:</p>
+                            <div class="status-toggle">
+                                <button class="status-btn happening active" onclick="toggleSessionStatus('friday', 'happening')">✓ Happening</button>
+                                <button class="status-btn cancelled" onclick="toggleSessionStatus('friday', 'cancelled')">✗ Cancelled</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Player Availability -->
+                        <div class="player-votes">
+                            <h4>Player Availability</h4>
+                            <div class="player-item">
+                                <span class="player-name">Gordin</span>
+                                <button class="availability-btn available" onclick="toggleAvailability(this, 'available')">Available</button>
+                                <button class="availability-btn unavailable" onclick="toggleAvailability(this, 'unavailable')">Unavailable</button>
+                            </div>
+                            <div class="player-item">
+                                <span class="player-name">Dorian</span>
+                                <button class="availability-btn available" onclick="toggleAvailability(this, 'available')">Available</button>
+                                <button class="availability-btn unavailable" onclick="toggleAvailability(this, 'unavailable')">Unavailable</button>
+                            </div>
+                            <div class="player-item">
+                                <span class="player-name">Billiam</span>
+                                <button class="availability-btn available" onclick="toggleAvailability(this, 'available')">Available</button>
+                                <button class="availability-btn unavailable" onclick="toggleAvailability(this, 'unavailable')">Unavailable</button>
+                            </div>
+                            <div class="player-item">
+                                <span class="player-name">Reed</span>
+                                <button class="availability-btn available" onclick="toggleAvailability(this, 'available')">Available</button>
+                                <button class="availability-btn unavailable" onclick="toggleAvailability(this, 'unavailable')">Unavailable</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="schedule-card">
+                        <h3>Monday One-Shots</h3>
+                        <p class="day">🌙 Every Monday Evening</p>
+                        <p>Standalone adventures that explore new stories and corners of the world, each a complete tale.</p>
+                        
+                        <!-- DM Control -->
+                        <div class="dm-control">
+                            <h4>🎲 DM Control</h4>
+                            <p style="font-size: 0.9em; margin-bottom: 10px;">Set session status:</p>
+                            <div class="status-toggle">
+                                <button class="status-btn happening active" onclick="toggleSessionStatus('monday', 'happening')">✓ Happening</button>
+                                <button class="status-btn cancelled" onclick="toggleSessionStatus('monday', 'cancelled')">✗ Cancelled</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Player Availability -->
+                        <div class="player-votes">
+                            <h4>Player Availability</h4>
+                            <div class="player-item">
+                                <span class="player-name">Magrat</span>
+                                <button class="availability-btn available" onclick="toggleAvailability(this, 'available')">Available</button>
+                                <button class="availability-btn unavailable" onclick="toggleAvailability(this, 'unavailable')">Unavailable</button>
+                            </div>
+                            <div class="player-item">
+                                <span class="player-name">Sofro</span>
+                                <button class="availability-btn available" onclick="toggleAvailability(this, 'available')">Available</button>
+                                <button class="availability-btn unavailable" onclick="toggleAvailability(this, 'unavailable')">Unavailable</button>
+                            </div>
+                            <div class="player-item">
+                                <span class="player-name">Lawrence</span>
+                                <button class="availability-btn available" onclick="toggleAvailability(this, 'available')">Available</button>
+                                <button class="availability-btn unavailable" onclick="toggleAvailability(this, 'unavailable')">Unavailable</button>
+                            </div>
+                            <div class="player-item">
+                                <span class="player-name">Kassius</span>
+                                <button class="availability-btn available" onclick="toggleAvailability(this, 'available')">Available</button>
+                                <button class="availability-btn unavailable" onclick="toggleAvailability(this, 'unavailable')">Unavailable</button>
+                            </div>
+                            <div class="player-item">
+                                <span class="player-name new-player">Fellow Adventurer</span>
+                                <button class="availability-btn available" onclick="toggleAvailability(this, 'available')">Joining</button>
+                                <button class="availability-btn unavailable" onclick="toggleAvailability(this, 'unavailable')">Not Joining</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 40px; padding: 30px; background: rgba(138, 43, 226, 0.1); border-radius: 10px; text-align: center;">
+                    <h3 style="font-family: 'Cinzel', serif; color: #00ffff; margin-bottom: 15px;">Next Sessions</h3>
+                    <p style="font-size: 1.2em;"><em>Specific dates and updates will be posted here...</em></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Create animated stars
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const numberOfStars = 400;
+            
+            for (let i = 0; i < numberOfStars; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = Math.random() * 3 + 'px';
+                star.style.height = star.style.width;
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+        
+        // Create shooting stars
+        function createShootingStar() {
+            const starsContainer = document.getElementById('stars');
+            const shootingStar = document.createElement('div');
+            shootingStar.className = 'shooting-star';
+            shootingStar.style.left = Math.random() * 50 + '%';
+            shootingStar.style.top = Math.random() * 50 + '%';
+            starsContainer.appendChild(shootingStar);
+            
+            setTimeout(() => {
+                shootingStar.remove();
+            }, 1500);
+        }
+        
+        // Create shooting stars periodically (faster and more frequent)
+        setInterval(() => {
+            if (Math.random() > 0.5) { // 50% chance every interval
+                createShootingStar();
+            }
+        }, 2000);
+        
+        createStars();
+        
+        // Navigation
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+        
+        // Toggle NPC details
+        function toggleNPC(card) {
+            card.classList.toggle('expanded');
+            const indicator = card.querySelector('.expand-indicator');
+            if (card.classList.contains('expanded')) {
+                indicator.textContent = '▲ Click to collapse';
+            } else {
+                indicator.textContent = '▼ Click to expand';
+            }
+        }
+        
+        // Show world subsections
+        function showWorldSection(subsection) {
+            // Hide all world subsections
+            const subsections = document.querySelectorAll('.world-subsection');
+            subsections.forEach(sub => sub.style.display = 'none');
+            
+            // Show selected subsection
+            document.getElementById('world-' + subsection).style.display = 'block';
+        }
+        
+        // Toggle session status (DM only)
+        function toggleSessionStatus(campaign, status) {
+            const clickedButton = event.target;
+            
+            // If the button is already active, deactivate it
+            if (clickedButton.classList.contains('active')) {
+                clickedButton.classList.remove('active');
+            } else {
+                // Otherwise, deactivate all buttons and activate this one
+                const buttons = clickedButton.parentElement.querySelectorAll('.status-btn');
+                buttons.forEach(btn => btn.classList.remove('active'));
+                clickedButton.classList.add('active');
+            }
+        }
+        
+        // Toggle player availability
+        function toggleAvailability(button, type) {
+            // If the button is already active, deactivate it
+            if (button.classList.contains('active')) {
+                button.classList.remove('active');
+            } else {
+                // Otherwise, deactivate all buttons in this row and activate this one
+                const parent = button.parentElement;
+                const buttons = parent.querySelectorAll('.availability-btn');
+                buttons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+            }
+        }
+        
+        // Modal functions
+        function showModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+        
+        // Authentication state (in real implementation, this would be server-side)
+        let userRole = 'viewer'; // 'viewer', 'player', or 'dm'
+        let currentCampaign = '';
+        let currentCharacter = '';
+        
+        // Check password and set role
+        function checkAuth(campaign, characterName) {
+            const password = prompt('Enter password to edit (or cancel to view only):');
+            if (!password) {
+                return 'viewer';
+            }
+            
+            // Check for DM password
+            if (password === 'dm') {
+                // Show NPCs button for DM
+                document.getElementById('npcsBtn').style.display = 'inline-block';
+                return 'dm';
+            }
+            
+            // Check for character-specific passwords (initials)
+            const characterPasswords = {
+                'Gordin': 'G',
+                'Dorian Spade': 'DS',
+                'Billiam Riverbranch': 'BR',
+                'Reed Leagallow': 'RL',
+                'Magrat Blackwood': 'MB',
+                'Lawrence Braee': 'LB',
+                'Sofro Pukaoglia': 'SP',
+                'Kassius Amberthorn': 'KA',
+                'Fellow Adventurer': 'player' // Anyone can edit Fellow Adventurer
+            };
+            
+            if (characterPasswords[characterName] && password === characterPasswords[characterName]) {
+                return 'player';
+            }
+            
+            alert('Incorrect password. You can still view the character.');
+            return 'viewer';
+        }
+        
+        // Show character CV
+        function showCharacterCV(campaign, characterName) {
+            currentCampaign = campaign;
+            currentCharacter = characterName;
+            
+            // Check authentication
+            if (userRole === 'viewer') {
+                userRole = checkAuth(campaign, characterName);
+            }
+            
+            // Set character name
+            document.getElementById('characterName').textContent = characterName;
+            
+            // Set up auth notice
+            const authNotice = document.getElementById('authNotice');
+            if (userRole === 'dm') {
+                authNotice.innerHTML = '<div class="edit-mode-notice">🎲 DM Mode - Full editing access</div>';
+            } else if (userRole === 'player') {
+                authNotice.innerHTML = '<div class="edit-mode-notice">✏️ Edit Mode - You can edit this character</div>';
+            } else {
+                authNotice.innerHTML = '<div class="view-mode-notice">👁️ View Only Mode - Enter password to edit</div>';
+            }
+            
+            // Show/hide controls based on role
+            const canEdit = userRole === 'dm' || userRole === 'player';
+            const isDM = userRole === 'dm';
+            const isFellowAdventurer = characterName === 'Fellow Adventurer';
+            
+            document.getElementById('uploadControls').style.display = canEdit ? 'block' : 'none';
+            document.getElementById('sheetUploadControls').style.display = canEdit ? 'block' : 'none';
+            document.getElementById('backstoryPublicEdit').style.display = canEdit ? 'block' : 'none';
+            document.getElementById('backstoryDMEdit').style.display = canEdit ? 'block' : 'none';
+            document.getElementById('saveCharBtn').style.display = canEdit ? 'inline-block' : 'none';
+            
+            // Show delete button only for DM on Fellow Adventurer
+            document.getElementById('deleteCharBtn').style.display = (isDM && isFellowAdventurer) ? 'inline-block' : 'none';
+            
+            // Load character data (in real implementation, load from database)
+            // For now, show placeholders
+            
+            showModal('characterManager');
+        }
+        
+        function saveCharacter() {
+            alert('Character saved! (In a real implementation, this would save to a database)');
+            closeModal('characterManager');
+        }
+        
+        function deleteFellowAdventurer() {
+            if (confirm('Are you sure you want to delete this Fellow Adventurer character?')) {
+                alert('Character deleted! (In a real implementation, this would delete from database)');
+                closeModal('characterManager');
+            }
+        }
+        
+        function previewImage(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const imgContainer = document.getElementById('characterImage');
+                    imgContainer.innerHTML = '<img src="' + e.target.result + '" alt="Character art">';
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+        
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+            }
+        }
+    </script>
+</body>
+</html>
