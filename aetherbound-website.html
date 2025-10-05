@@ -1485,6 +1485,52 @@
             document.getElementById('world-' + subsection).style.display = 'block';
         }
         
+        // Google Sheets API URL
+        const SHEET_URL = 'https://script.google.com/macros/s/AKfycbyW0zC9dUhlv64VzDSv85EyT8OigV53_PHOGLADqDZ0iRGNzhERFVGewYO8LmSWhxUm7Q/exec';
+        
+        // Load availability data on page load
+        async function loadAvailability() {
+            try {
+                const response = await fetch(SHEET_URL + '?action=get');
+                const data = await response.json();
+                
+                // Update UI based on saved data
+                data.forEach(row => {
+                    const campaign = row.Campaign;
+                    const character = row.Character;
+                    const status = row.Status;
+                    
+                    // Find the corresponding buttons and update them
+                    const playerItems = document.querySelectorAll('.player-item');
+                    playerItems.forEach(item => {
+                        const playerName = item.querySelector('.player-name').textContent.trim();
+                        if (playerName === character || playerName.includes(character)) {
+                            const buttons = item.querySelectorAll('.availability-btn');
+                            buttons.forEach(btn => btn.classList.remove('active'));
+                            
+                            if (status === 'available' || status === 'joining') {
+                                item.querySelector('.availability-btn.available').classList.add('active');
+                            } else if (status === 'unavailable' || status === 'not-joining') {
+                                item.querySelector('.availability-btn.unavailable').classList.add('active');
+                            }
+                        }
+                    });
+                });
+            } catch (error) {
+                console.error('Error loading availability:', error);
+            }
+        }
+        
+        // Save availability to Google Sheets
+        async function saveAvailability(campaign, character, status) {
+            try {
+                const url = `${SHEET_URL}?action=set&campaign=${encodeURIComponent(campaign)}&character=${encodeURIComponent(character)}&status=${encodeURIComponent(status)}`;
+                await fetch(url);
+            } catch (error) {
+                console.error('Error saving availability:', error);
+            }
+        }
+        
         // Toggle session status (DM only)
         function toggleSessionStatus(campaign, status) {
             const clickedButton = event.target;
@@ -1501,18 +1547,32 @@
         }
         
         // Toggle player availability
-        function toggleAvailability(button, type) {
+        async function toggleAvailability(button, type) {
+            const parent = button.parentElement;
+            const playerName = parent.querySelector('.player-name').textContent.trim();
+            
+            // Determine campaign based on which section we're in
+            const scheduleCard = button.closest('.schedule-card');
+            const campaign = scheduleCard.querySelector('h3').textContent.includes('Friday') ? 'friday' : 'monday';
+            
             // If the button is already active, deactivate it
             if (button.classList.contains('active')) {
                 button.classList.remove('active');
+                await saveAvailability(campaign, playerName, 'none');
             } else {
                 // Otherwise, deactivate all buttons in this row and activate this one
-                const parent = button.parentElement;
                 const buttons = parent.querySelectorAll('.availability-btn');
                 buttons.forEach(btn => btn.classList.remove('active'));
                 button.classList.add('active');
+                await saveAvailability(campaign, playerName, type);
             }
+            
+            // Reload to show updated data for all users
+            setTimeout(loadAvailability, 500);
         }
+        
+        // Load availability when page loads
+        window.addEventListener('load', loadAvailability);
         
         // Modal functions
         function showModal(modalId) {
